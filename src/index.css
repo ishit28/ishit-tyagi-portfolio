@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-navy text-paper font-body antialiased;
+}
+
+::selection {
+  background: #6fcbe8;
+  color: #0a1b2e;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a1b2e;
+}
+::-webkit-scrollbar-thumb {
+  background: #16405f;
+  border-radius: 0;
+  border: 2px solid #0a1b2e;
+}
+
+/* Blueprint grid background, tiled across the whole page */
+.bp-grid {
+  background-image: linear-gradient(rgba(111, 203, 232, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(111, 203, 232, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Crop-mark corners used to frame sections like a technical drawing sheet */
+.bp-frame {
+  position: relative;
+}
+.bp-frame::before,
+.bp-frame::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+.bp-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid;
+  border-left: 1.5px solid;
+  border-color: rgba(111, 203, 232, 0.55);
+}
+.bp-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid;
+  border-right: 1.5px solid;
+  border-color: rgba(111, 203, 232, 0.55);
+}
+
+.text-glow {
+  text-shadow: 0 0 18px rgba(111, 203, 232, 0.35);
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
